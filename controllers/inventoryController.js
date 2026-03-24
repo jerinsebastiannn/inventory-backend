@@ -1,14 +1,10 @@
 const inventoryModel = require('../model/inventoryData');
 
-// @desc    Get all inventory items
-// @route   GET /api/inventory
-// @access  Public
 const getItems = (req, res, next) => {
     try {
         const { category, search, minQuantity, maxQuantity } = req.query;
         let items = inventoryModel.getInventory();
 
-        // 1. Filtering (by category or quantity)
         if (category) {
             items = items.filter(item => item.category.toLowerCase() === category.toLowerCase());
         }
@@ -21,7 +17,6 @@ const getItems = (req, res, next) => {
             items = items.filter(item => item.quantity <= Number(maxQuantity));
         }
 
-        // 2. Searching (by item name)
         if (search) {
             items = items.filter(item => item.name.toLowerCase().includes(search.toLowerCase()));
         }
@@ -36,9 +31,6 @@ const getItems = (req, res, next) => {
     }
 };
 
-// @desc    Get single inventory item by ID
-// @route   GET /api/inventory/:id
-// @access  Public
 const getItemById = (req, res, next) => {
     try {
         const id = req.params.id;
@@ -56,9 +48,6 @@ const getItemById = (req, res, next) => {
     }
 };
 
-// @desc    Add a new inventory item
-// @route   POST /api/inventory
-// @access  Public
 const addItem = (req, res, next) => {
     try {
         const { name, category, quantity, price, description } = req.body;
@@ -70,9 +59,6 @@ const addItem = (req, res, next) => {
     }
 };
 
-// @desc    Update an inventory item
-// @route   PUT /api/inventory/:id
-// @access  Public
 const updateItem = (req, res, next) => {
     try {
         const id = req.params.id;
@@ -92,9 +78,6 @@ const updateItem = (req, res, next) => {
     }
 };
 
-// @desc    Delete an inventory item
-// @route   DELETE /api/inventory/:id
-// @access  Public
 const deleteItem = (req, res, next) => {
     try {
         const id = req.params.id;

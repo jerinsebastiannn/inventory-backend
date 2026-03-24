@@ -1,5 +1,4 @@
 const errorHandler = (err, req, res, next) => {
-    // Log the error to console for development
     console.error(`Error: ${err.message}`);
     
     const statusCode = err.statusCode || 500;

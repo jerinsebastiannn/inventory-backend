@@ -3,7 +3,6 @@ const router = express.Router();
 const inventoryController = require('../controllers/inventoryController');
 const { validateItem, validateUpdateItem } = require('../middleware/validation');
 
-// Map routes to controllers with validation middleware
 router.route('/')
     .get(inventoryController.getItems)
     .post(validateItem, inventoryController.addItem);
